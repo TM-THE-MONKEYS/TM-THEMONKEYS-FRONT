@@ -6,16 +6,14 @@ import "./globals.css"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { ThemeProvider } from "@/components/theme-provider"
-import { siteConfig } from "@/lib/site"
-
-const siteUrl = "https://www.themonkeys.com.br"
+import { siteConfig, siteUrl } from "@/lib/site"
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "The Monkeys | Sistemas de gestão sob medida para PMEs",
   description: siteConfig.description,
-  generator: "v0.app",
-  keywords: ["The Monkeys", "sistema de gestão sob medida", "SaaS para PME", "automação de processos", "software sob medida"],
+  alternates: { canonical: "/" },
+  keywords: ["The Monkeys", "sistema de gestão sob medida", "SaaS para PME", "automação de processos", "software sob medida", "sistema para transportadoras", "No Trecho"],
   icons: {
     icon: [
       { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },

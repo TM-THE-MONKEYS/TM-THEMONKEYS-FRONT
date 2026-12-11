@@ -47,7 +47,7 @@ export function BrandLogo({
       ) : (
         <>
           <Image
-            src="/mark-oficial.png"
+            src="/cacaco.webp"
             alt=""
             width={markSize}
             height={markSize}
