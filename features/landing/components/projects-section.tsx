@@ -13,7 +13,7 @@ import { SectionHeading } from "./section-heading"
 export function ProjectsSection() {
   return (
     <section id="projetos" className="scroll-mt-20 bg-background px-6 py-24 text-foreground">
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto max-w-[88rem]">
         <SectionHeading eyebrow="Projetos" title="Rodando de verdade, com operação real." />
 
         <div className="flex flex-col gap-20 lg:gap-28">
@@ -25,14 +25,13 @@ export function ProjectsSection() {
                 aria-labelledby={`${project.id}-title`}
                 className={cn(
                   "grid items-center gap-8 lg:gap-14",
-                  flipped ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]" : "lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]",
+                  flipped ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,2.1fr)]" : "lg:grid-cols-[minmax(0,2.1fr)_minmax(0,1fr)]",
                 )}
               >
                 <Reveal className={cn(flipped && "lg:order-2")}>
-                  <div className="rounded-2xl bg-gradient-to-br from-brand-teal/40 via-transparent to-brand-yellow/40 p-px shadow-[0_30px_80px_-30px] shadow-navy/50">
+                  <div className="rounded-3xl shadow-[0_40px_100px_-40px] shadow-navy/60">
                     <ProjectPreview
                       name={project.name}
-                      domain={project.domain}
                       webmSrc={project.media.webm}
                       mp4Src={project.media.mp4}
                       posterSrc={project.media.poster}

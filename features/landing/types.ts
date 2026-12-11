@@ -13,6 +13,5 @@ export type Project = {
   highlights: string[]
   /** Sem link público ainda: o card leva ao WhatsApp para pedir uma demo. */
   href?: string
-  domain: string
   media: ProjectMedia
 }
