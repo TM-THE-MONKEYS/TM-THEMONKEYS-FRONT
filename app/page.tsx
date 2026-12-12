@@ -6,6 +6,7 @@ import {
   ProcessSection,
   ProjectsSection,
   SolutionsSection,
+  WelcomePopup,
 } from "@/features/landing"
 
 export default function HomePage() {
@@ -18,6 +19,7 @@ export default function HomePage() {
       <ProjectsSection />
       <ProcessSection />
       <CtaSection />
+      <WelcomePopup />
     </main>
   )
 }

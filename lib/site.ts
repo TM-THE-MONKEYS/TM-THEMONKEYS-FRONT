@@ -1,7 +1,16 @@
 export const siteUrl = "https://www.themonkeys.com.br"
 
-export const whatsappHref =
-  "https://wa.me/5551991336802?text=Olá, The Monkeys! Quero conversar sobre um sistema sob medida para a minha operação."
+/** WhatsApp oficial da The Monkeys (final 6802). */
+export const whatsappNumber = "5551991336802"
+
+/** Monta o link do WhatsApp oficial com a mensagem já preenchida. */
+export function whatsappLink(message: string) {
+  return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`
+}
+
+export const whatsappHref = whatsappLink(
+  "Olá, The Monkeys! Quero conversar sobre um sistema sob medida para a minha operação.",
+)
 
 export const contactEmail = "themonkeyssuporte@gmail.com"
 
