@@ -318,6 +318,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .tm-grid, .tm-float, .tm-float-slow, .tm-spin, .tm-marquee, .tm-live-dot { animation: none !important; }
+  [data-slot="dialog-overlay"], [data-slot="dialog-content"] { animation: none !important; }
   .tm-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
   .tm-reveal .tm-strike-text { text-decoration-color: rgb(255 46 136 / 0.8) !important; transition: none !important; }
 }

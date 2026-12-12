@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react"
 import { Reveal } from "@/components/shared/reveal"
 import { WhatsAppIcon } from "@/components/shared/whatsapp-icon"
 import { Button } from "@/components/ui/button"
-import { whatsappHref } from "@/lib/site"
+import { whatsappLink } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
 import { projects } from "../projects"
@@ -55,27 +55,29 @@ export function ProjectsSection() {
                       </li>
                     ))}
                   </ul>
-                  <div className="mt-8">
-                    {project.href ? (
-                      <Button asChild size="lg" className="h-12 rounded-full px-6 font-bold">
-                        <a href={project.href} target="_blank" rel="noopener noreferrer" aria-label={`Ver projeto ${project.name}`}>
-                          Ver projeto
-                          <ArrowUpRight className="size-5" />
-                        </a>
-                      </Button>
-                    ) : (
-                      <Button asChild size="lg" className="h-12 rounded-full px-6 font-bold">
-                        <a
-                          href={whatsappHref}
-                          target="_blank"
-                          rel="noreferrer"
-                          aria-label={`Pedir uma demonstração do ${project.name} no WhatsApp`}
-                        >
-                          <WhatsAppIcon />
-                          Quero ver uma demo
-                        </a>
-                      </Button>
-                    )}
+                  <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                    <Button asChild size="lg" className="h-12 rounded-full px-6 font-bold">
+                      <a href={project.href} target="_blank" rel="noopener noreferrer" aria-label={`Ver projeto ${project.name} (abre em nova aba)`}>
+                        Ver projeto
+                        <ArrowUpRight className="size-5" />
+                      </a>
+                    </Button>
+                    <Button
+                      asChild
+                      size="lg"
+                      variant="outline"
+                      className="h-12 rounded-full border-2 border-foreground/15 px-6 font-bold"
+                    >
+                      <a
+                        href={whatsappLink(project.whatsapp.message)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${project.whatsapp.label}: falar sobre o ${project.name} no WhatsApp`}
+                      >
+                        <WhatsAppIcon />
+                        {project.whatsapp.label}
+                      </a>
+                    </Button>
                   </div>
                 </Reveal>
               </article>
