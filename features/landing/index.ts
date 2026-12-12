@@ -1,0 +1,10 @@
+export { Hero } from "./components/hero"
+export { Marquee } from "./components/marquee"
+export { AboutSection } from "./components/about-section"
+export { SolutionsSection } from "./components/solutions-section"
+export { ProjectsSection } from "./components/projects-section"
+export { ProcessSection } from "./components/process-section"
+export { CtaSection } from "./components/cta-section"
+// CaseSection fica fora da home até existir métrica real autorizada pelo cliente.
+export { CaseSection } from "./components/case-section"
+export type { Project, ProjectMedia } from "./types"

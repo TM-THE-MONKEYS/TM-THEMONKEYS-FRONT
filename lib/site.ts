@@ -1,5 +1,7 @@
+export const siteUrl = "https://www.themonkeys.com.br"
+
 export const whatsappHref =
-  "https://wa.me/5551993624587?text=Olá, The Monkeys! Quero conversar sobre um sistema sob medida para a minha operação."
+  "https://wa.me/5551991336802?text=Olá, The Monkeys! Quero conversar sobre um sistema sob medida para a minha operação."
 
 export const contactEmail = "themonkeyssuporte@gmail.com"
 
@@ -18,7 +20,7 @@ export const navLinks = [
   { label: "Quem somos", href: "/#quem-somos" },
   { label: "Soluções", href: "/#solucoes" },
   { label: "Projetos", href: "/#projetos" },
-  { label: "Diferenciais", href: "/#diferenciais" },
+  { label: "Como funciona", href: "/#diferenciais" },
   { label: "Contato", href: "/#contato" },
 ]
 

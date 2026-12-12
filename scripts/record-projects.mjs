@@ -3,11 +3,10 @@
  *
  *   pnpm record:projects
  *
- * TM Transportadora sobe em localhost com NEXT_PUBLIC_USE_MOCKS=true
- * (dados demo, nunca a produção do cliente). A Majestade é gravada em
- * https://majestadepersonalizados.com.br.
+ * Grava a Majestade em https://majestadepersonalizados.com.br.
+ * O No Trecho usa o vídeo animado de scripts/promo (render-no-trecho.mjs).
  *
- * Saída: public/projects/{tm-transportadora,majestade}.{webm,mp4,webp,avif}
+ * Saída: public/projects/majestade.{webm,mp4,webp,avif}
  * Masters ficam em scripts/.recordings/ (gitignored).
  */
 import { spawn } from "node:child_process"
@@ -447,37 +446,34 @@ async function main() {
   await rm(workDir, { recursive: true, force: true })
   await mkdir(workDir, { recursive: true })
 
-  log("Subindo TM Transportadora com mocks em localhost.")
-  const server = spawn("npm", ["run", "dev", "--", "--port", String(port)], {
-    cwd: transportadoraDir,
-    env: {
-      ...process.env,
-      NEXT_PUBLIC_USE_MOCKS: "true",
-      BROWSER: "none",
-    },
-    shell: true,
-    stdio: "inherit",
-  })
-
   const browser = await chromium.launch({ headless: true })
   try {
-    await waitForServer(appOrigin, server)
-    const only = (process.env.RECORD_ONLY || "").trim().toLowerCase()
-    log("Gravando TM Transportadora.")
-    const transportadora = await filmTransportadora(browser)
-    log("Codificando TM Transportadora.")
-    await encodePair(transportadora.raw, transportadora.poster, "tm-transportadora", transportadora.leadIn)
-
-    if (only !== "transportadora") {
-      log("Gravando Majestade.")
-      const majestade = await filmMajestade(browser)
-      log("Codificando Majestade.")
-      await encodePair(majestade.raw, majestade.poster, "majestade", majestade.leadIn)
+    // O No Trecho tem vídeo próprio: scripts/promo/render-no-trecho.mjs.
+    // Para a gravação crua antiga do app, rode com RECORD_ONLY=transportadora.
+    if ((process.env.RECORD_ONLY || "").trim().toLowerCase() === "transportadora") {
+      log("Subindo o No Trecho com mocks em localhost.")
+      const server = spawn("npm", ["run", "dev", "--", "--port", String(port)], {
+        cwd: transportadoraDir,
+        env: { ...process.env, NEXT_PUBLIC_USE_MOCKS: "true", BROWSER: "none" },
+        shell: true,
+        stdio: "inherit",
+      })
+      try {
+        await waitForServer(appOrigin, server)
+        const transportadora = await filmTransportadora(browser)
+        await encodePair(transportadora.raw, transportadora.poster, "no-trecho-app", transportadora.leadIn)
+      } finally {
+        killTree(server)
+      }
+      return
     }
+    log("Gravando Majestade.")
+    const majestade = await filmMajestade(browser)
+    log("Codificando Majestade.")
+    await encodePair(majestade.raw, majestade.poster, "majestade", majestade.leadIn)
     log("Pronto.")
   } finally {
     await browser.close().catch(() => {})
-    killTree(server)
   }
 }
 

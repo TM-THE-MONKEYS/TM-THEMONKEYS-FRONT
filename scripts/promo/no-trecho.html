@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>No Trecho · prévia</title>
+<!--
+  Vídeo de prévia do No Trecho para a seção Projetos do site.
+  Fonte do vídeo: renderize com `node scripts/promo/render-no-trecho.mjs`.
+  Abrir direto no navegador toca a animação em tempo real (?autoplay=0 deixa pausado).
+  Prints: scripts/promo/shots (dados demo dos mocks; ver capture-no-trecho.mjs).
+-->
+<style>
+  @font-face { font-family: "Geist"; src: url("../../node_modules/geist/dist/fonts/geist-sans/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; }
+  :root {
+    --navy: #0A2540; --ink: #111111; --yellow: #FFD400; --pink: #FF2E88; --teal: #00C2A8;
+    --W: 1600px; --H: 900px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #000; }
+  body { font-family: "Geist", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  #stage {
+    position: relative; width: var(--W); height: var(--H); overflow: hidden;
+    background: radial-gradient(1200px 700px at 78% 0%, #123a63 0%, var(--navy) 55%, #071a2e 100%);
+    color: #fff;
+  }
+  .grid {
+    position: absolute; inset: -60px; opacity: .14;
+    background-image: linear-gradient(rgba(255,255,255,.35) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.35) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(900px 600px at 50% 40%, #000 30%, transparent 80%);
+  }
+  .glow { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .45; }
+  .glow.y { width: 520px; height: 520px; background: var(--yellow); left: -180px; bottom: -260px; opacity: .22; }
+  .glow.t { width: 620px; height: 620px; background: var(--teal); right: -220px; top: -280px; opacity: .25; }
+
+  /* Intro e fechamento */
+  .hero { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 56px; }
+  .hero img { width: 300px; height: 300px; object-fit: contain; filter: drop-shadow(0 30px 40px rgba(0,0,0,.45)); }
+  .hero .kicker { font-size: 26px; font-weight: 600; letter-spacing: .02em; color: var(--teal); }
+  .hero h1 { font-size: 132px; line-height: .95; font-weight: 900; letter-spacing: -.045em; margin-top: 10px; }
+  .hero p { font-size: 40px; font-weight: 600; margin-top: 18px; position: relative; display: inline-block; }
+  .hero p .bar { position: absolute; left: 0; bottom: -10px; height: 8px; width: 100%; background: var(--yellow); border-radius: 8px; transform-origin: 0 50%; }
+  .hero .by { margin-top: 34px; font-size: 22px; color: rgba(255,255,255,.7); font-weight: 500; }
+  .hero .by b { color: #fff; }
+
+  /* Legenda */
+  .caption { position: absolute; left: 120px; top: 54px; right: 120px; height: 120px; }
+  .cap { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; gap: 14px; }
+  .chip { align-self: flex-start; background: var(--yellow); color: var(--ink); font-weight: 800; font-size: 20px; padding: 7px 16px; border-radius: 999px; letter-spacing: .01em; }
+  .cap h2 { font-size: 54px; font-weight: 800; letter-spacing: -.03em; line-height: 1.02; }
+  .cap h2 em { font-style: normal; color: var(--teal); }
+
+  /* Navegador */
+  .browser {
+    position: absolute; left: 120px; top: 214px; width: 1360px; height: 740px;
+    border-radius: 18px; overflow: hidden; background: #f5f7fa;
+    box-shadow: 0 40px 90px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.08);
+  }
+  .chrome { height: 46px; background: #e9edf2; display: flex; align-items: center; gap: 10px; padding: 0 18px; border-bottom: 1px solid #d8dee6; }
+  .dots { display: flex; gap: 8px; }
+  .dots i { width: 13px; height: 13px; border-radius: 50%; background: #c6cdd6; display: block; }
+  .dots i:nth-child(1) { background: #ff5f57; } .dots i:nth-child(2) { background: #febc2e; } .dots i:nth-child(3) { background: #28c840; }
+  .url { flex: 1; margin: 0 120px; height: 28px; border-radius: 8px; background: #fff; color: #5b6573; font-size: 15px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .url .lock { width: 10px; height: 12px; border: 2px solid #5b6573; border-radius: 2px; position: relative; top: 1px; }
+  .screen { position: absolute; left: 0; top: 46px; width: 1360px; height: 694px; overflow: hidden; }
+  .layer { position: absolute; inset: 0; opacity: 0; }
+  .pan { position: absolute; left: 0; top: 0; width: 1600px; transform-origin: 0 0; will-change: transform; }
+  .pan img { display: block; width: 1600px; }
+  .ring { position: absolute; border-radius: 22px; border: 5px solid var(--pink); box-shadow: 0 0 40px rgba(255,46,136,.55); opacity: 0; }
+  .ring.teal { border-color: var(--teal); box-shadow: 0 0 40px rgba(0,194,168,.6); }
+  .ring.yellow { border-color: var(--yellow); box-shadow: 0 0 40px rgba(255,212,0,.6); }
+  .dim { position: absolute; inset: 0; background: rgba(10,37,64,.0); pointer-events: none; }
+  .cursor { position: absolute; left: 0; top: 0; width: 46px; height: 46px; opacity: 0; filter: drop-shadow(0 6px 10px rgba(0,0,0,.35)); z-index: 5; }
+  .click { position: absolute; width: 70px; height: 70px; margin: -35px 0 0 -35px; border-radius: 50%; border: 4px solid var(--yellow); opacity: 0; z-index: 4; }
+
+  /* Barra de progresso */
+  .progress { position: absolute; left: 0; bottom: 0; height: 8px; width: 100%; background: rgba(255,255,255,.08); z-index: 20; }
+  .progress span { display: block; height: 100%; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, var(--yellow), var(--teal)); }
+  .brand { position: absolute; right: 120px; top: 64px; display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 700; color: rgba(255,255,255,.85); }
+  .brand img { width: 46px; height: 46px; object-fit: contain; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="grid"></div>
+  <div class="glow y"></div>
+  <div class="glow t"></div>
+
+  <div class="hero" id="intro">
+    <img id="introMonkey" src="cacaco.png" alt="" />
+    <div>
+      <div class="kicker" id="introKicker">Sistema para transportadoras</div>
+      <h1 id="introTitle">No Trecho</h1>
+      <p id="introLine">Sua frota no controle.<span class="bar" id="introBar"></span></p>
+    </div>
+  </div>
+
+  <div class="brand" id="brand"><img src="cacaco.png" alt="" />No Trecho</div>
+
+  <div class="caption">
+    <div class="cap" id="cap1"><span class="chip">Início</span><h2>Abriu, já vê o que <em>precisa de você.</em></h2></div>
+    <div class="cap" id="cap2"><span class="chip">Monitoramento</span><h2>Quem está rodando. <em>Quem parou.</em></h2></div>
+    <div class="cap" id="cap3"><span class="chip">Fretes</span><h2>Cada viagem com a <em>margem na tela.</em></h2></div>
+    <div class="cap" id="cap4"><span class="chip">Financeiro</span><h2>O mês fechado, <em>sem planilha.</em></h2></div>
+  </div>
+
+  <div class="browser" id="browser">
+    <div class="chrome">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <div class="url"><span class="lock"></span><span id="url">notrecho · início</span></div>
+    </div>
+    <div class="screen" id="screen">
+      <div class="layer" id="L1"><div class="pan" id="P1"><img src="shots/inicio.jpg" alt="" /><div class="ring" id="R1"></div></div></div>
+      <div class="layer" id="L2"><div class="pan" id="P2"><img src="shots/monitoramento.jpg" alt="" /><div class="ring teal" id="R2a"></div><div class="ring" id="R2b"></div></div></div>
+      <div class="layer" id="L3"><div class="pan" id="P3"><img src="shots/frete.jpg" alt="" /><div class="ring teal" id="R3"></div></div></div>
+      <div class="layer" id="L4"><div class="pan" id="P4"><img src="shots/financeiro.jpg" alt="" /><div class="ring yellow" id="R4a"></div><div class="ring" id="R4b"></div></div></div>
+      <div class="click" id="click"></div>
+      <svg class="cursor" id="cursor" viewBox="0 0 32 32"><path d="M6 3l20 12-9 2-4 9z" fill="#111" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+
+  <div class="hero" id="outro" style="opacity:0">
+    <img id="outroMonkey" src="cacaco.png" alt="" />
+    <div>
+      <div class="kicker">No Trecho · por The Monkeys</div>
+      <h1 style="font-size:96px">Tirar empresas do<br />controle manual.</h1>
+      <div class="by" id="outroBy">Fale com a gente no <b>WhatsApp</b> · themonkeys.com.br</div>
+    </div>
+  </div>
+
+  <div class="progress"><span id="bar"></span></div>
+</div>
+
+<script src="../../node_modules/gsap/dist/gsap.min.js"></script>
+<script>
+  // Tela do navegador: 1360 x 694. Prints com 1600 px de largura.
+  const VIEW = { w: 1360, h: 694 }
+  const IMG_H = { P1: 1000, P2: 1000, P3: 1934, P4: 1000 }
+  const BASE = VIEW.w / 1600
+
+  function place(id, r) {
+    const el = document.getElementById(id)
+    Object.assign(el.style, { left: r.x + "px", top: r.y + "px", width: r.w + "px", height: r.h + "px" })
+  }
+  // Áreas no print (px do arquivo 1600 de largura)
+  const R = {
+    precisa: { x: 160, y: 532, w: 780, h: 470 },
+    verde: { x: 22, y: 222, w: 380, h: 92 },
+    vermelho: { x: 414, y: 222, w: 380, h: 92 },
+    analise: { x: 22, y: 1328, w: 1556, h: 244 },
+    resumo: { x: 22, y: 462, w: 1556, h: 52 },
+    lancar: { x: 22, y: 534, w: 1556, h: 458 },
+  }
+  place("R1", R.precisa); place("R2a", R.verde); place("R2b", R.vermelho)
+  place("R3", R.analise); place("R4a", R.resumo); place("R4b", R.lancar)
+
+  // Enquadra uma área: escala e deslocamento dentro dos limites do print.
+  function frame(panId, r, zoom = 0.86, max = 1.35) {
+    const s = Math.max(BASE, Math.min(max, (zoom * VIEW.w) / r.w, (zoom * VIEW.h) / r.h))
+    let x = VIEW.w / 2 - (r.x + r.w / 2) * s
+    let y = VIEW.h / 2 - (r.y + r.h / 2) * s
+    x = Math.min(0, Math.max(VIEW.w - 1600 * s, x))
+    y = Math.min(0, Math.max(VIEW.h - IMG_H[panId] * s, y))
+    return { x, y, scale: s }
+  }
+  // Ponto do print → ponto da tela, dado um enquadramento.
+  function toScreen(f, px, py) { return { x: f.x + px * f.scale, y: f.y + py * f.scale } }
+
+  const base = { x: 0, y: 0, scale: BASE }
+  gsap.set(".pan", { ...base, transformOrigin: "0 0" })
+  gsap.set(".cap", { autoAlpha: 0, y: 24 })
+  gsap.set("#browser", { y: 760 })
+  gsap.set("#brand", { autoAlpha: 0 })
+  gsap.set(["#click", "#cursor"], { autoAlpha: 0 })
+
+  const DUR = 20
+  const tl = gsap.timeline({ paused: true, defaults: { ease: "power3.out" } })
+  window.__tl = tl
+  window.__duration = DUR
+
+  tl.to("#bar", { scaleX: 1, duration: DUR, ease: "none" }, 0)
+
+  // 0 a 2,6 s: abertura
+  tl.from("#introMonkey", { scale: 0.4, rotate: -14, autoAlpha: 0, duration: 0.8, ease: "back.out(1.7)" }, 0.1)
+    .from("#introKicker", { autoAlpha: 0, x: -30, duration: 0.5 }, 0.45)
+    .from("#introTitle", { autoAlpha: 0, y: 50, duration: 0.7 }, 0.55)
+    .from("#introLine", { autoAlpha: 0, y: 24, duration: 0.6 }, 0.85)
+    .from("#introBar", { scaleX: 0, duration: 0.7, ease: "power2.inOut" }, 1.15)
+    .to("#intro", { autoAlpha: 0, y: -60, scale: 0.96, duration: 0.6, ease: "power2.in" }, 2.3)
+
+  // 2,6 s: Início
+  const f1 = frame("P1", R.precisa)
+  tl.to("#browser", { y: 0, duration: 0.9 }, 2.5)
+    .to("#brand", { autoAlpha: 1, duration: 0.4 }, 2.7)
+    .set("#L1", { autoAlpha: 1 }, 2.5)
+    .to("#cap1", { autoAlpha: 1, y: 0, duration: 0.6 }, 2.8)
+    .set("#cursor", { x: 1180, y: 600 }, 2.5)
+    .to("#cursor", { autoAlpha: 1, duration: 0.2 }, 3.3)
+    .to("#cursor", { x: 420, y: 470, duration: 0.9, ease: "power2.inOut" }, 3.4)
+    .fromTo("#click", { x: 432, y: 482, scale: 0.4, autoAlpha: 1 }, { scale: 1.4, autoAlpha: 0, duration: 0.5, immediateRender: false }, 4.3)
+    .to("#cursor", { autoAlpha: 0, duration: 0.2 }, 4.4)
+    .to("#P1", { ...f1, duration: 1.1, ease: "power2.inOut" }, 4.35)
+    .to("#R1", { autoAlpha: 1, duration: 0.35 }, 4.9)
+    .to("#R1", { scale: 1.02, yoyo: true, repeat: 1, duration: 0.35 }, 5.25)
+    .to("#cap1", { autoAlpha: 0, y: -20, duration: 0.35, ease: "power2.in" }, 6.0)
+
+  // 6,2 s: Monitoramento
+  const f2 = frame("P2", { x: 22, y: 222, w: 772, h: 92 }, 0.9, 1.45)
+  const f2b = frame("P2", { x: 22, y: 400, w: 1556, h: 600 }, 0.95, 1.0)
+  tl.set("#url", { textContent: "notrecho · monitoramento" }, 6.2)
+    .to("#L2", { autoAlpha: 1, duration: 0.45, ease: "none" }, 6.1)
+    .set("#L1", { autoAlpha: 0 }, 6.6)
+    .to("#cap2", { autoAlpha: 1, y: 0, duration: 0.6 }, 6.35)
+    .to("#P2", { ...f2, duration: 1.0, ease: "power2.inOut" }, 6.7)
+    .to("#R2a", { autoAlpha: 1, duration: 0.3 }, 7.5)
+    .to("#R2b", { autoAlpha: 1, duration: 0.3 }, 7.95)
+    .to(["#R2a", "#R2b"], { autoAlpha: 0, duration: 0.3 }, 8.9)
+    .to("#P2", { ...f2b, duration: 1.1, ease: "power2.inOut" }, 8.9)
+    .to("#cap2", { autoAlpha: 0, y: -20, duration: 0.35, ease: "power2.in" }, 10.0)
+
+  // 10,2 s: Frete e margem
+  const f3 = frame("P3", R.analise, 0.92, 0.95)
+  const margem = toScreen(f3, 1500, 1538)
+  tl.set("#url", { textContent: "notrecho · fretes · OF-2026-0001" }, 10.2)
+    .to("#L3", { autoAlpha: 1, duration: 0.45, ease: "none" }, 10.1)
+    .set("#L2", { autoAlpha: 0 }, 10.6)
+    .to("#cap3", { autoAlpha: 1, y: 0, duration: 0.6 }, 10.35)
+    .to("#P3", { ...f3, duration: 1.6, ease: "power2.inOut" }, 10.8)
+    .to("#R3", { autoAlpha: 1, duration: 0.35 }, 12.3)
+    .set("#cursor", { x: margem.x + 160, y: margem.y + 120 }, 12.2)
+    .to("#cursor", { autoAlpha: 1, duration: 0.2 }, 12.3)
+    .to("#cursor", { x: margem.x - 6, y: margem.y - 6, duration: 0.7, ease: "power2.inOut" }, 12.4)
+    .fromTo("#click", { x: margem.x, y: margem.y, scale: 0.4, autoAlpha: 1 }, { scale: 1.4, autoAlpha: 0, duration: 0.5, immediateRender: false }, 13.1)
+    .to("#cursor", { autoAlpha: 0, duration: 0.2 }, 13.6)
+    .to("#cap3", { autoAlpha: 0, y: -20, duration: 0.35, ease: "power2.in" }, 13.8)
+
+  // 14 s: Financeiro
+  const f4 = frame("P4", { x: 22, y: 440, w: 1556, h: 560 }, 0.98, 1.0)
+  tl.set("#url", { textContent: "notrecho · financeiro" }, 14.0)
+    .to("#L4", { autoAlpha: 1, duration: 0.45, ease: "none" }, 13.9)
+    .set("#L3", { autoAlpha: 0 }, 14.4)
+    .to("#cap4", { autoAlpha: 1, y: 0, duration: 0.6 }, 14.15)
+    .to("#R4a", { autoAlpha: 1, duration: 0.3 }, 14.7)
+    .to("#P4", { ...f4, duration: 1.1, ease: "power2.inOut" }, 15.1)
+    .to("#R4a", { autoAlpha: 0, duration: 0.3 }, 16.0)
+    .to("#R4b", { autoAlpha: 1, duration: 0.3 }, 16.0)
+    .to("#cap4", { autoAlpha: 0, y: -20, duration: 0.35, ease: "power2.in" }, 17.0)
+
+  // 17,2 s: fechamento
+  tl.to("#browser", { y: 780, duration: 0.7, ease: "power2.in" }, 17.1)
+    .to("#brand", { autoAlpha: 0, duration: 0.3 }, 17.1)
+    .to("#outro", { autoAlpha: 1, duration: 0.5 }, 17.6)
+    .from("#outroMonkey", { scale: 0.5, rotate: 12, duration: 0.7, ease: "back.out(1.8)" }, 17.6)
+    .from("#outroBy", { autoAlpha: 0, y: 16, duration: 0.5 }, 18.1)
+    .to({}, { duration: 0.01 }, DUR - 0.01)
+
+  const params = new URLSearchParams(location.search)
+  if (params.get("autoplay") !== "0") {
+    document.fonts.ready.then(() => tl.play(0))
+    tl.eventCallback("onComplete", () => tl.play(0))
+  }
+</script>
+</body>
+</html>
