@@ -11,7 +11,9 @@ export type Project = {
   tagline: string
   description: string
   highlights: string[]
-  /** Sem link público ainda: o card leva ao WhatsApp para pedir uma demo. */
-  href?: string
+  /** Link do sistema ou site no ar (botão "Ver projeto"). */
+  href: string
+  /** Botão de WhatsApp do card: texto do botão e mensagem pré-preenchida. */
+  whatsapp: { label: string; message: string }
   media: ProjectMedia
 }

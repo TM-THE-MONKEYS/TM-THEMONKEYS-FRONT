@@ -5,6 +5,7 @@ export { SolutionsSection } from "./components/solutions-section"
 export { ProjectsSection } from "./components/projects-section"
 export { ProcessSection } from "./components/process-section"
 export { CtaSection } from "./components/cta-section"
+export { WelcomePopup } from "./components/welcome-popup"
 // CaseSection fica fora da home até existir métrica real autorizada pelo cliente.
 export { CaseSection } from "./components/case-section"
 export type { Project, ProjectMedia } from "./types"
