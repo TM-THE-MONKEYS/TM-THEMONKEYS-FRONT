@@ -7,7 +7,7 @@ export const projects: Project[] = [
     tagline: "Sistema para transportadoras",
     description: "Frota, fretes e financeiro num painel só. Você vê quem está rodando, quem parou e quanto sobrou de cada viagem.",
     highlights: ["Caminhões agora", "Margem por frete", "Financeiro do mês"],
-    href: "https://tm-transportadora.vercel.app/",
+    href: "https://no-trecho.vercel.app/",
     whatsapp: {
       label: "Quero ver uma demo",
       message: "Olá, The Monkeys! Vi o No Trecho no site e quero ver uma demonstração para a minha transportadora.",
